@@ -118,7 +118,7 @@ abstract class SkyRendererMixin {
 		if (base == null) {
 			return;
 		}
-		StarField.Built field = base.zoomed(zoom);
+		StarField.Built field = base.zoomed(AdAstraConfig.get().starShrink(zoom));
 		var format = DefaultVertexFormat.POSITION;
 		float[] v = field.vertices();
 		try (ByteBufferBuilder bytes = ByteBufferBuilder.exactlySized(field.quadCount() * 4 * format.getVertexSize())) {

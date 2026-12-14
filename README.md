@@ -5,7 +5,7 @@ Mod Fabric, só no cliente, para Minecraft 26.3 e 26.4. Troca as estrelas aleat�
 - **As estrelas das constelações nas posições reais.** Não há linhas nem desenhos. São cerca de 250 estrelas famosas em 48 constelações (Órion, Cruzeiro do Sul, Escorpião, Ursa Maior, Plêiades…). O tamanho e o brilho vêm da magnitude, e a cor vem do índice B−V: Betelgeuse e Antares alaranjadas, Rigel e Spica azuladas.
 - **A Via Láctea**, desenhada com milhares de pontinhos ao longo do plano da galáxia. Fica mais densa e quente em Sagitário, e tem a Grande Fenda escura entre Cisne e Sagitário.
 - **Um céu sem poluição luminosa:** cerca de 6.000 estrelas fracas de fundo, até a magnitude 6,5 (o limite do olho num céu escuro). As fracas são muito mais numerosas que as brilhantes e ficam mais densas perto da Via Láctea, como no céu de verdade.
-- **Zoom:** com a luneta ou mods de zoom, as estrelas continuam pontinhos em vez de virarem quadrados grandes.
+- **Zoom:** com a luneta ou mods de zoom, as estrelas crescem, mas menos que o resto: com zoom de 10× ficam umas 3× maiores, em vez de virarem quadradões como no vanilla (`zoomGrowth`).
 - **Estações:** as estrelas giram uma volta por ano em relação ao sol, então cada época tem suas constelações à meia-noite. Se o [Orbits](https://github.com/ignis-iso/orbits) estiver instalado, ele já faz isso, e o Ad Astra deixa com ele.
 
 O caminho do sol no Minecraft pode ser lido de dois jeitos (`frame` na configuração):
@@ -24,6 +24,7 @@ O caminho do sol no Minecraft pode ser lido de dois jeitos (`frame` na configura
 | `milkyWay` | 1.0 | brilho da Via Láctea; 0 esconde |
 | `backgroundStars` | true | estrelas fracas aleatórias |
 | `starColors` | true | estrelas coloridas; `false` deixa todas brancas como no vanilla |
+| `zoomGrowth` | 0.5 | quanto as estrelas crescem no zoom: 0 não crescem, 1 crescem como no vanilla |
 | `frame` | `auto` | `equator`, `ecliptic` ou `auto` (veja acima) |
 | `seasons` | true | o céu muda ao longo do ano (com o Orbits, quem faz isso é ele) |
 | `yearLength` | 96 | dias do Minecraft num ano |

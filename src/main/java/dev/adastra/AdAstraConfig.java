@@ -44,6 +44,12 @@ public final class AdAstraConfig {
 	 * "auto": the ecliptic with Orbits, the equator without.
 	 */
 	public String frame = "auto";
+	/**
+	 * How much the stars grow on the screen through a spyglass or a zoom mod: 0 keeps them the same
+	 * size, 1 magnifies them as much as everything else (vanilla's big squares). At 0.5 a 10 times
+	 * zoom makes them about 3 times bigger.
+	 */
+	public double zoomGrowth = 0.5;
 	/** Minecraft days in a year. */
 	public double yearLength = 96.0;
 
@@ -58,6 +64,11 @@ public final class AdAstraConfig {
 	public StarField.Settings starField() {
 		return new StarField.Settings(Math.clamp(starSize, 0.25, 4.0), Math.clamp(starBrightness, 0.0, 3.0), Math.clamp(milkyWay, 0.0, 4.0),
 			backgroundStars, starColors, ecliptic());
+	}
+
+	/** How much to shrink the stars against a magnification, so that they grow by {@link #zoomGrowth} only. */
+	public float starShrink(float zoom) {
+		return (float) Math.pow(zoom, 1.0 - Math.clamp(zoomGrowth, 0.0, 1.0));
 	}
 
 	public boolean ecliptic() {
