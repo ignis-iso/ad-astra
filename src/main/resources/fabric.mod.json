@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "adastra",
+	"version": "${version}",
+	"name": "Ad Astra",
+	"description": "The real night sky in vanilla style: the stars of the constellations where they really are, in their colours, the famous ones by name, and the Milky Way. Skies are JSON files anyone can change or write.",
+	"authors": [
+		"Ad Astra contributors"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.adastra.AdAstra"
+		]
+	},
+	"mixins": [
+		{
+			"config": "adastra.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft_dependency}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

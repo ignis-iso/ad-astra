@@ -1,0 +1,101 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// One source tree, one jar per Minecraft version: ./gradlew build -Pmc=26.3 (or 26.4).
+def mc = project.property("mc").toString()
+def versionFile = file("versions/${mc}.properties")
+if (!versionFile.exists()) {
+	throw new GradleException("No versions/${mc}.properties: pick -Pmc=26.3 or -Pmc=26.4")
+}
+def versionProps = new Properties()
+versionFile.withInputStream { versionProps.load(it) }
+versionProps.each { k, v -> project.ext.set(k.toString(), v.toString()) }
+
+version = "${project.mod_version}+${project.minecraft_version}"
+base {
+	archivesName = "ad-astra"
+}
+
+// Each version builds in its own folder, so switching -Pmc does not throw the other one's work away.
+layout.buildDirectory = layout.projectDirectory.dir("build/${mc}")
+
+loom {
+	mods {
+		"adastra" {
+			sourceSet sourceSets.main
+		}
+	}
+
+	// Pick the game's graphics backend for runs and tests: -PgraphicsBackend=opengl (or vulkan).
+	if (project.hasProperty("graphicsBackend")) {
+		runs.configureEach {
+			programArgs("--graphicsBackend", project.property("graphicsBackend").toString())
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	testImplementation platform("org.junit:junit-bom:5.13.4")
+	testImplementation "org.junit.jupiter:junit-jupiter"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+
+	// To test alongside other mods: ./gradlew runClientGameTest -Pmc=26.3 -PextraMods=/path/a.jar,/path/b.jar
+	if (project.hasProperty("extraMods")) {
+		localRuntime files(project.property("extraMods").toString().split(","))
+	}
+}
+
+processResources {
+	def props = [version: project.version, minecraft_dependency: project.minecraft_dependency]
+	inputs.properties props
+
+	filesMatching("fabric.mod.json") {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("LICENSE.txt") {
+		rename { "${it}_adastra" }
+	}
+}
+
+test {
+	useJUnitPlatform()
+	testLogging {
+		showStandardStreams = true
+	}
+}
+
+// Copies the jar into dist/, next to the other version's.
+tasks.register("dist", Copy) {
+	from(tasks.named("jar"))
+	into(layout.projectDirectory.dir("dist"))
+}
+
+// Client game test: starts the real game and takes screenshots of the sky.
+// Run with: ./gradlew runClientGameTest -Pmc=26.4  (screenshots land in run/clientGameTest/screenshots)
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "adastra-test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}

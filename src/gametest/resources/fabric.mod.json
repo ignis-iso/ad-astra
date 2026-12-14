@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "adastra-test",
+	"version": "1.0.0",
+	"name": "Ad Astra test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"dev.adastra.test.SkyScreenshotTest"
+		]
+	}
+}

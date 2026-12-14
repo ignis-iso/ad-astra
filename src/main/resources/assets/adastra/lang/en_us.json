@@ -1,0 +1,8 @@
+{
+	"adastra.command.reloaded": "Ad Astra: config and skies read again",
+	"adastra.command.skies": "Skies (/adastra sky <id> to switch):",
+	"adastra.command.no_sky": "There is no sky %s",
+	"adastra.command.sky_set": "Now showing the sky %s",
+	"adastra.command.star": "%s, in %s: right ascension %s, declination %s, magnitude %s",
+	"adastra.command.no_star": "There is no star %s in this sky"
+}

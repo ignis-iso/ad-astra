@@ -1,0 +1,8 @@
+{
+	"adastra.command.reloaded": "Ad Astra: configuração e céus relidos",
+	"adastra.command.skies": "Céus (/adastra sky <id> para trocar):",
+	"adastra.command.no_sky": "Não existe o céu %s",
+	"adastra.command.sky_set": "Agora o céu mostrado é %s",
+	"adastra.command.star": "%s, em %s: ascensão reta %s, declinação %s, magnitude %s",
+	"adastra.command.no_star": "Não há a estrela %s neste céu"
+}

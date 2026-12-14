@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"package": "dev.adastra.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CameraAccessor",
+		"EnvironmentAttributeSystemMixin",
+		"SkyRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
