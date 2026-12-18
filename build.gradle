@@ -2,11 +2,11 @@ plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-// One source tree, one jar per Minecraft version: ./gradlew build -Pmc=26.3 (or 26.4).
+// One source tree, one jar per Minecraft version: ./gradlew build -Pmc=26.3 (or 26.4.1).
 def mc = project.property("mc").toString()
 def versionFile = file("versions/${mc}.properties")
 if (!versionFile.exists()) {
-	throw new GradleException("No versions/${mc}.properties: pick -Pmc=26.3 or -Pmc=26.4")
+	throw new GradleException("No versions/${mc}.properties: pick -Pmc=26.3 or -Pmc=26.4.1")
 }
 def versionProps = new Properties()
 versionFile.withInputStream { versionProps.load(it) }
@@ -89,7 +89,7 @@ tasks.register("dist", Copy) {
 }
 
 // Client game test: starts the real game and takes screenshots of the sky.
-// Run with: ./gradlew runClientGameTest -Pmc=26.4  (screenshots land in run/clientGameTest/screenshots)
+// Run with: ./gradlew runClientGameTest -Pmc=26.4.1  (screenshots land in run/clientGameTest/screenshots)
 fabricApi {
 	configureTests {
 		createSourceSet = true

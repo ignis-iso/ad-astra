@@ -1,6 +1,6 @@
 # Ad Astra
 
-Mod Fabric, só no cliente, para Minecraft 26.3 e 26.4. Troca as estrelas aleatórias do vanilla pelo céu de verdade, no mesmo estilo de quadradinhos do vanilla:
+Mod Fabric, só no cliente, para Minecraft 26.3 e 26.4 (compilado contra a 26.4.1, roda na 26.4 e na 26.4.1). Troca as estrelas aleatórias do vanilla pelo céu de verdade, no mesmo estilo de quadradinhos do vanilla:
 
 - **As estrelas das constelações nas posições reais.** Não há linhas nem desenhos. São cerca de 250 estrelas famosas em 48 constelações (Órion, Cruzeiro do Sul, Escorpião, Ursa Maior, Plêiades…). O tamanho e o brilho vêm da magnitude, e a cor vem do índice B−V: Betelgeuse e Antares alaranjadas, Rigel e Spica azuladas.
 - **A Via Láctea**, desenhada com milhares de pontinhos ao longo do plano da galáxia. Fica mais densa e quente em Sagitário, e tem a Grande Fenda escura entre Cisne e Sagitário.
@@ -66,4 +66,5 @@ Os blocos `milkyWay` (`enabled`, `points`, `brightness`, `width`, `seed`, `color
 ./gradlew test -Pmc=26.3               # testes de unidade
 ./gradlew runClientGameTest -Pmc=26.3  # abre o jogo e tira fotos do céu (build/run/clientGameTest/screenshots)
 ./gradlew runClientGameTest -Pmc=26.3 -PextraMods=/caminho/orbits.jar,/caminho/nimbus.jar  # o mesmo, junto com outros mods
+./gradlew runClientGameTest -Pmc=26.4.1 -PgraphicsBackend=opengl  # na 26.4.1: no Vulkan, o jogo de teste trava na tela de carregamento com drivers NVIDIA, com ou sem o mod
 ```
